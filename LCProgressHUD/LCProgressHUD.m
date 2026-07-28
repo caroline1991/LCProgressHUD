@@ -84,6 +84,7 @@
 
         case LCProgressHUDStatusWaitting:
         {
+            hud.userInteractionEnabled = YES;
             hud.mode = MBProgressHUDModeIndeterminate;
         }
         break;
@@ -174,6 +175,7 @@
 {
     dispatch_main_async_safe_forLCD(^{
         LCProgressHUD *hud = [LCProgressHUD sharedHUD];
+        hud.userInteractionEnabled = false;
         [hud showAnimated:YES];
         [hud setShowNow:YES];
         hud.label.text = @"";
