@@ -26,8 +26,14 @@
 
     dispatch_once(&onceToken, ^{
         hud = [[self alloc] initWithView:[UIApplication sharedApplication].keyWindow];
-        hud.bezelView.color = [UIColor colorWithRed:76.0f/255.0f green:76.0f/255.0f blue:76.0f/255.0f alpha:0.98];
+        // #282828E5
+        hud.bezelView.color = [UIColor colorWithRed:0x28/255.0f green:0x28/255.0f blue:0x28/255.0f alpha:0xE5/255.0f];
         hud.bezelView.style = MBProgressHUDBackgroundStyleSolidColor;
+        // 12.sw = 12 / 375 * screenWidth
+        CGFloat corner = 12.0f / 375.0f * [UIScreen mainScreen].bounds.size.width;
+        hud.bezelView.layer.cornerRadius = corner;
+        hud.bezelView.layer.masksToBounds = YES;
+        hud.margin = 12.0f;
         hud.contentColor = [[UIColor whiteColor] colorWithAlphaComponent:0.9];
     });
     return hud;
