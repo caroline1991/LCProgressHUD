@@ -8,7 +8,13 @@
 // 背景视图的宽度/高度
 #define BGVIEW_WIDTH 100.0f
 // 文字大小
-#define TEXT_SIZE     16.0f
+#define TEXT_SIZE     14.0f
+
+static inline UIFont *LCProgressHUDTextFont(void) {
+    // FASmedium(14) = system medium, size 14.sw
+    CGFloat size = 14.0f / 375.0f * [UIScreen mainScreen].bounds.size.width;
+    return [UIFont systemFontOfSize:size weight:UIFontWeightMedium];
+}
 
 #define dispatch_main_async_safe_forLCD(block)\
     if (dispatch_queue_get_label(DISPATCH_CURRENT_QUEUE_LABEL) == dispatch_queue_get_label(dispatch_get_main_queue())) {\
@@ -48,7 +54,7 @@
     hud.label.text = text;
     hud.detailsLabel.text = @"";
     [hud setRemoveFromSuperViewOnHide:YES];
-    hud.label.font = [UIFont boldSystemFontOfSize:TEXT_SIZE];
+    hud.label.font = LCProgressHUDTextFont();
     [hud setMinSize:CGSizeMake(BGVIEW_WIDTH, BGVIEW_WIDTH)];
     [[UIApplication sharedApplication].keyWindow addSubview:hud];
 
@@ -127,8 +133,8 @@
         [hud setMinSize:CGSizeZero];
         [hud setMode:MBProgressHUDModeText];
         [hud setRemoveFromSuperViewOnHide:YES];
-        hud.label.font = [UIFont boldSystemFontOfSize:TEXT_SIZE];
-        hud.detailsLabel.font = [UIFont boldSystemFontOfSize:TEXT_SIZE];
+        hud.label.font = LCProgressHUDTextFont();
+        hud.detailsLabel.font = LCProgressHUDTextFont();
         [[UIApplication sharedApplication].keyWindow addSubview:hud];
         CGFloat time = text.length / 15;
         if (time < 1) {
@@ -189,7 +195,7 @@
         [hud setMinSize:CGSizeZero];
         [hud setMode:MBProgressHUDModeText];
         [hud setRemoveFromSuperViewOnHide:YES];
-        hud.detailsLabel.font = [UIFont boldSystemFontOfSize:TEXT_SIZE];
+        hud.detailsLabel.font = LCProgressHUDTextFont();
         [[UIApplication sharedApplication].keyWindow addSubview:hud];
         //    [hud hide:YES afterDelay:1.0f];
 
